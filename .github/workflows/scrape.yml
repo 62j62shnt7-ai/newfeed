@@ -10,6 +10,14 @@ on:
         required: true
         default: '5'
         type: string
+      rescan_cam_replacements:
+        description: 'Remove cam releases and rescan for WEB-DL or Blu-ray replacements'
+        default: false
+        type: boolean
+      rescan_max_pages:
+        description: 'Page limit for the historical rescan'
+        default: '50'
+        type: string
       refetch:
         description: 'Re-fetch metadata for ALL existing movies in data/movies.json'
         required: false
@@ -72,6 +80,8 @@ jobs:
 
       - name: Run scraper
         env:
+          RESCAN_CAM_REPLACEMENTS: ${{ inputs.rescan_cam_replacements }}
+          RESCAN_MAX_PAGES: ${{ inputs.rescan_max_pages }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           MAX_PAGES: ${{ inputs.max_pages || '5' }}
           REFETCH: ${{ inputs.refetch || 'false' }}

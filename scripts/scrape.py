@@ -71,6 +71,17 @@ def build_feed_page_url(base_url, page):
     return f"{base_url.rstrip('/')}/?paged={page}"
 
 
+def is_cam_release(raw_title, year):
+    if not year:
+        return False
+    parts = re.split(r"[\W_]+", raw_title.lower())
+    if year not in parts:
+        return False
+    year_index = max(i for i, part in enumerate(parts) if part == year)
+    release_tags = set(parts[year_index + 1:])
+    return bool(release_tags & {"cam", "hdcam", "camrip", "telesync", "hdts", "ts"})
+
+
 def clean_scene_title(raw_title):
     # Pre-strip trailing release group before punctuation stripping
     working = re.sub(r"-[A-Za-z0-9]+$", "", raw_title.strip())
@@ -318,13 +329,9 @@ def fetch_official_imdb_ratings(imdb_ids):
 
 def sync_official_imdb_ratings(store):
     """
-    Enriches all non-excluded movies with official IMDb ratings from title.ratings.tsv.gz.
+    Enriches catalog movies with official IMDb ratings from title.ratings.tsv.gz.
     """
-    excluded_set = set(store.get("excluded", []))
-    imdb_ids = {
-        m.get("imdb_id") for m in store.get("movies", [])
-        if m.get("imdb_id") and m.get("guid") not in excluded_set and m.get("slug") not in excluded_set
-    }
+    imdb_ids = {m["imdb_id"] for m in store["movies"] if m.get("imdb_id")}
     if not imdb_ids:
         return
 
@@ -337,8 +344,8 @@ def sync_official_imdb_ratings(store):
         imdb_id = m.get("imdb_id")
         if imdb_id and imdb_id in official_ratings:
             new_rating = official_ratings[imdb_id]
-            if new_rating and new_rating != "N/A" and m.get("rating") != new_rating:
-                m["rating"] = new_rating
+            if new_rating and new_rating != "N/A" and m.get("imdb_rating") != new_rating:
+                m["imdb_rating"] = new_rating
                 updated_count += 1
 
     if updated_count > 0:
@@ -441,7 +448,7 @@ def remove_known_non_english_movies(store):
 
 
 
-def process_feed(payload, store, seen_keys):
+def process_feed(payload, store, seen_keys, rescan_targets=None):
     added = 0
     try:
         payload = payload.lstrip(b"\xef\xbb\xbf").lstrip()
@@ -471,18 +478,30 @@ def process_feed(payload, store, seen_keys):
             continue
 
         clean_title, year = clean_scene_title(raw_title)
+        if is_cam_release(raw_title, year):
+            log(f"Skipped cam release: {raw_title}")
+            continue
+
         slug = normalize_title(clean_title)
         key = (slug, year)
 
         if key in seen_keys:
             continue
 
+        if rescan_targets is not None:
+            release_suffix = re.split(rf"\b{year}\b", raw_title, flags=re.IGNORECASE)[-1]
+            if key not in rescan_targets or not re.search(
+                r"\b(?:web[ ._-]*dl|blu[ ._-]*ray|bdrip|brrip)\b", release_suffix, re.IGNORECASE
+            ):
+                continue
+
         metadata = fetch_movie_metadata(clean_title, year)
         original_language = str((metadata or {}).get("original_language") or "").lower()
         if original_language != ENGLISH_LANGUAGE_CODE:
             language_label = original_language or "unknown"
             log(f"Skipped: {clean_title} ({year}) | original language: {language_label}")
-            seen_keys.add(key)
+            if rescan_targets is None:
+                seen_keys.add(key)
             continue
 
         poster = extract_poster(desc_node.text if desc_node is not None else "")
@@ -512,7 +531,7 @@ def process_feed(payload, store, seen_keys):
             "slug": slug,
             "title": clean_title,
             "year": year,
-            "rating": rating,
+            "tmdb_rating": rating,
             "poster": poster if poster and poster != "N/A" else None,
             "backdrop": backdrop,
             "trailer_key": trailer_key,
@@ -528,11 +547,39 @@ def process_feed(payload, store, seen_keys):
 
         seen_keys.add(key)
         added += 1
-        log(f"Added: {clean_title} ({year}) | IMDb {rating}")
+        log(f"Added: {clean_title} ({year}) | TMDb {rating}")
 
         time.sleep(0.2)  # be polite to TMDb
 
     return added
+
+
+def remove_cam_releases(store, previous_releases):
+    retained = []
+    for movie in store["movies"]:
+        raw_title = movie.get("raw_title") or ""
+        _, year = clean_scene_title(raw_title)
+        if is_cam_release(raw_title, year):
+            previous_releases[(movie["slug"], str(movie.get("year") or year))] = movie["guid"]
+            log(f"Removed cam release: {raw_title}")
+        else:
+            retained.append(movie)
+    removed = len(store["movies"]) - len(retained)
+    store["movies"] = retained
+    return removed
+
+
+def carry_forward_release_preferences(store, previous_releases):
+    replacements = {}
+    for movie in store["movies"]:
+        key = (movie.get("slug"), str(movie.get("year")))
+        previous_guid = previous_releases.get(key)
+        if previous_guid and previous_guid != movie["guid"]:
+            movie["replaces_guid"] = previous_guid
+            replacements[previous_guid] = movie["guid"]
+
+    for name in ("watchlist", "excluded"):
+        store[name] = list(dict.fromkeys(replacements.get(guid, guid) for guid in store.get(name, [])))
 
 
 def main():
@@ -565,10 +612,31 @@ def main():
         log("WARNING: TMDB_API_KEY not set — metadata will be skipped.")
 
     store = load_existing()
-    remove_known_non_english_movies(store)
     excluded_set = set(store.get("excluded", []))
 
-    if refetch_all:
+    manifest = Path(__file__).with_name("cam_rescan_targets.json")
+    previous_releases = {
+        (m["slug"], str(m["year"])): m["guid"] for m in json.loads(manifest.read_text())
+    }
+    previous_releases.update({
+        (m["slug"], str(m["year"])): m["guid"] for m in store.get("removed_cam_releases", [])
+    })
+    removed_cams = 0
+    rescan_targets = None
+    if os.environ.get("RESCAN_CAM_REPLACEMENTS", "").lower() == "true":
+        if not TMDB_API_KEY:
+            sys.exit("Historical rescan requires TMDB_API_KEY.")
+        removed_cams = remove_cam_releases(store, previous_releases)
+        if removed_cams:
+            store["removed_cam_releases"] = [
+                {"slug": slug, "year": year, "guid": guid}
+                for (slug, year), guid in previous_releases.items()
+            ]
+        rescan_targets = set(previous_releases)
+    else:
+        remove_known_non_english_movies(store)
+
+    if rescan_targets is None and refetch_all:
         target_movies = [
             m for m in store["movies"]
             if m.get("guid") not in excluded_set and m.get("slug") not in excluded_set
@@ -584,9 +652,11 @@ def main():
             metadata = fetch_movie_metadata(clean_title, year)
             if metadata:
                 m["original_language"] = metadata.get("original_language", "")
-                m["rating"] = metadata.get("rating", "N/A")
+                m["tmdb_rating"] = metadata.get("rating", "N/A")
                 m["genre"] = metadata.get("genre", "Unknown")
                 m["runtime"] = metadata.get("runtime", "Unknown")
+                if m.get("imdb_id") != metadata.get("imdb_id"):
+                    m.pop("imdb_rating", None)
                 m["imdb_id"] = metadata.get("imdb_id")
                 m["plot"] = metadata.get("plot", "")
                 if metadata.get("poster") and metadata.get("poster") != "N/A":
@@ -600,7 +670,7 @@ def main():
                 if metadata.get("cast"):
                     m["cast"] = metadata.get("cast")
                 updated_count += 1
-                log(f"  -> Updated: {clean_title} ({year}) | Rating {m['rating']} | IMDb ID: {m['imdb_id']}")
+                log(f"  -> Updated: {clean_title} ({year}) | Rating {m['tmdb_rating']} | IMDb ID: {m['imdb_id']}")
             else:
                 log(f"  -> No valid TMDb match found for {clean_title} ({year}).")
             time.sleep(0.2)
@@ -608,10 +678,10 @@ def main():
         sync_official_imdb_ratings(store)
         save(store)
         log(f"Full refetch complete. Re-evaluated {updated_count}/{len(target_movies)} movies.")
-    elif refetch_unrated and TMDB_API_KEY:
+    elif rescan_targets is None and refetch_unrated and TMDB_API_KEY:
         unrated_movies = [
             m for m in store["movies"]
-            if (m.get("rating") in ("N/A", None, "", "0.0") or not m.get("imdb_id"))
+            if ((not m.get("imdb_rating") and m.get("tmdb_rating") in ("N/A", None, "", "0.0")) or not m.get("imdb_id"))
             and m.get("guid") not in excluded_set
             and m.get("slug") not in excluded_set
         ]
@@ -627,10 +697,12 @@ def main():
                 metadata = fetch_movie_metadata(clean_title, year)
                 if metadata:
                     m["original_language"] = metadata.get("original_language", "")
-                    old_rating = m.get("rating", "N/A")
-                    m["rating"] = metadata.get("rating", "N/A")
+                    old_rating = m.get("tmdb_rating", "N/A")
+                    m["tmdb_rating"] = metadata.get("rating", "N/A")
                     m["genre"] = metadata.get("genre", "Unknown")
                     m["runtime"] = metadata.get("runtime", "Unknown")
+                    if m.get("imdb_id") != metadata.get("imdb_id"):
+                        m.pop("imdb_rating", None)
                     m["imdb_id"] = metadata.get("imdb_id")
                     m["plot"] = metadata.get("plot", "")
                     if metadata.get("poster") and metadata.get("poster") != "N/A":
@@ -644,7 +716,7 @@ def main():
                     if metadata.get("cast"):
                         m["cast"] = metadata.get("cast")
                     updated_count += 1
-                    log(f"  -> Refetched: {clean_title} ({year}) | Rating: {old_rating} -> {m['rating']} | IMDb ID: {m['imdb_id']}")
+                    log(f"  -> Refetched: {clean_title} ({year}) | Rating: {old_rating} -> {m['tmdb_rating']} | IMDb ID: {m['imdb_id']}")
                 else:
                     log(f"  -> Still no TMDb match for {clean_title} ({year}).")
                 time.sleep(0.2)
@@ -655,22 +727,48 @@ def main():
 
     seen_keys = {(m.get("slug", ""), m.get("year")) for m in store["movies"]}
 
+    total_added = 0
+    successful_pages = 0
+    page_limit = MAX_PAGES
+    if rescan_targets is not None:
+        rescan_targets.difference_update(seen_keys)
+        if not rescan_targets:
+            log("All historical rescan targets are already in the catalog.")
+            if removed_cams:
+                carry_forward_release_preferences(store, previous_releases)
+                save(store)
+            return
+        page_limit = int(os.environ.get("RESCAN_MAX_PAGES", "50"))
+        if page_limit < 1:
+            sys.exit("RESCAN_MAX_PAGES must be at least 1.")
+        log(f"Looking for {len(rescan_targets)} cam replacements across up to {page_limit} pages.")
+
     session = create_session(FEED_URL)
     if not session:
         log("Could not establish a session — aborting.")
         sys.exit(1)
 
-    total_added = 0
-    for page in range(1, MAX_PAGES + 1):
+    for page in range(1, page_limit + 1):
         payload = fetch_feed(session, FEED_URL, page)
         if not payload:
             continue
-        total_added += process_feed(payload, store, seen_keys)
+        successful_pages += 1
+        total_added += process_feed(payload, store, seen_keys, rescan_targets)
+        if rescan_targets is not None and rescan_targets <= seen_keys:
+            break
         time.sleep(1)
 
+    if rescan_targets is not None and not successful_pages:
+        sys.exit("Historical rescan failed to fetch any RSS pages.")
+    if rescan_targets is not None and not total_added:
+        log(f"Historical rescan found no eligible replacements. Removed {removed_cams} cam releases.")
+        if not removed_cams:
+            return
+
+    carry_forward_release_preferences(store, previous_releases)
     sync_official_imdb_ratings(store)
     save(store)
-    log(f"Done. Added {total_added} new movie(s). Total: {len(store['movies'])}")
+    log(f"Done. Removed {removed_cams} cam release(s). Added {total_added} new movie(s). Total: {len(store['movies'])}")
 
 
 if __name__ == "__main__":

@@ -199,24 +199,21 @@
     font-family:'Inter';
     font-size:13px;
   }
-  .filters label{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    color:var(--muted);
+  .rating-filter {
     display:flex;
+    flex-wrap:wrap;
     align-items:center;
-    gap:8px;
-    background:var(--surface);
+    gap:10px;
+    min-width:0;
+    margin:0;
+    padding:6px 10px;
     border:1px solid var(--line);
-    padding:6px 12px;
     border-radius:6px;
   }
-  .filters label span{
-    color:var(--gold);
-    font-weight:600;
-    min-width:24px;
-    display:inline-block;
-  }
+  .rating-filter legend { color:var(--muted); font-size:12px; }
+  .rating-bound { display:flex; align-items:center; gap:6px; }
+  .filters .rating-bound input[type=number] { width:4.5rem; }
+  .filters input[type=range]:focus-visible { outline:2px solid var(--gold); outline-offset:5px; }
   .filters input[type=range]{
     -webkit-appearance:none;
     appearance:none;
@@ -228,7 +225,6 @@
     margin:0;
     cursor:pointer;
     width:130px;
-    outline:none;
   }
   .filters input[type=range]::-webkit-slider-thumb{
     -webkit-appearance:none;
@@ -745,16 +741,24 @@
   </div>
   <select id="sort">
     <option value="date">Date added (newest)</option>
-    <option value="rating">Rating (highest)</option>
+    <option value="rating">IMDb rating (highest)</option>
     <option value="title">Title (A–Z)</option>
   </select>
   <select id="genre"><option value="">All genres</option></select>
-  <label>Min rating <span id="minRatingVal">0.0</span>
-    <input type="range" id="minRating" min="0" max="10" step="0.1" value="0">
-  </label>
-  <label>Max rating <span id="maxRatingVal">10.0</span>
-    <input type="range" id="maxRating" min="0" max="10" step="0.1" value="10">
-  </label>
+  <fieldset class="rating-filter">
+    <legend>IMDb rating</legend>
+    <div class="rating-bound">
+      <label for="minRatingExact">Min</label>
+      <input type="number" id="minRatingExact" min="0" max="10" step="0.1" value="0.0" inputmode="decimal">
+      <input type="range" id="minRating" min="0" max="10" step="0.1" value="0" aria-label="Minimum IMDb rating slider">
+    </div>
+    <div class="rating-bound">
+      <label for="maxRatingExact">Max</label>
+      <input type="number" id="maxRatingExact" min="0" max="10" step="0.1" value="10.0" inputmode="decimal">
+      <input type="range" id="maxRating" min="0" max="10" step="0.1" value="10" aria-label="Maximum IMDb rating slider">
+    </div>
+    <button type="button" id="resetRating" class="backup-btn">Reset rating</button>
+  </fieldset>
 </div>
 
 <div class="chip-bar" id="chipBar">
@@ -991,9 +995,15 @@ function downloadBackup() {
   URL.revokeObjectURL(url);
 }
 
-function ratingVal(r){
-  const v = parseFloat(r);
-  return isNaN(v) ? 0 : v;
+function ratingVal(value) {
+  const score = Number(value);
+  return score >= 1 && score <= 10 ? score : 0;
+}
+
+function displayRating(movie) {
+  if (ratingVal(movie.imdb_rating)) return `IMDb ${Number(movie.imdb_rating).toFixed(1)}`;
+  if (ratingVal(movie.tmdb_rating)) return `TMDb ${Number(movie.tmdb_rating).toFixed(1)}`;
+  return 'N/A';
 }
 
 function populateGenres(){
@@ -1025,24 +1035,21 @@ function applyFiltersSort(list){
       (m.plot && m.plot.toLowerCase().includes(q))
     );
   }
-  if (state.minRating > 0){
-    rows = rows.filter(m => ratingVal(m.rating) >= state.minRating);
-  }
-  if (state.maxRating < 10){
+  if (state.minRating > 0 || state.maxRating < 10) {
     rows = rows.filter(m => {
-      const v = ratingVal(m.rating);
-      return v > 0 && v <= state.maxRating;
+      const score = ratingVal(m.imdb_rating);
+      return score > 0 && score >= state.minRating && score <= state.maxRating;
     });
   }
   if (state.genre){
     rows = rows.filter(m => (m.genre || '').includes(state.genre));
   }
   if (state.activeChip === 'top-rated'){
-    rows = rows.filter(m => ratingVal(m.rating) >= 7.0);
+    rows = rows.filter(m => ratingVal(m.imdb_rating) >= 7.0);
   } else if (state.activeChip === '2026'){
     rows = rows.filter(m => String(m.year) === '2026');
   } else if (state.activeChip === 'unrated'){
-    rows = rows.filter(m => m.rating === 'N/A' || !m.rating || m.rating === '0.0');
+    rows = rows.filter(m => !ratingVal(m.imdb_rating));
   } else if (state.activeChip && state.activeChip !== 'all'){
     const chipGenreMap = {
       action: 'action',
@@ -1058,7 +1065,7 @@ function applyFiltersSort(list){
   }
 
   if (state.sort === 'rating'){
-    rows = [...rows].sort((a,b) => ratingVal(b.rating) - ratingVal(a.rating));
+    rows = [...rows].sort((a,b) => ratingVal(b.imdb_rating) - ratingVal(a.imdb_rating));
   } else if (state.sort === 'title'){
     rows = [...rows].sort((a,b) => a.title.localeCompare(b.title));
   } else {
@@ -1081,7 +1088,7 @@ function cardHTML(m, scope){
     ? `<a href="https://www.imdb.com/title/${m.imdb_id}/" target="_blank" rel="noopener" class="imdb-badge" title="Open IMDb page">IMDb</a>`
     : `<a href="https://www.imdb.com/find/?q=${encodeURIComponent(m.title)}" target="_blank" rel="noopener" class="imdb-badge fallback" title="Search on IMDb">IMDb</a>`;
 
-  const refetchBtn = `<button class="backup-btn refetch-single ${m.rating === 'N/A' || !m.rating ? 'unrated-btn' : ''}" data-action="refetch-single" data-guid="${m.guid}" title="Re-fetch rating & metadata from TMDb">↻</button>`;
+  const refetchBtn = `<button class="backup-btn refetch-single ${!ratingVal(m.imdb_rating) ? 'unrated-btn' : ''}" data-action="refetch-single" data-guid="${m.guid}" title="Re-fetch rating & metadata from TMDb">↻</button>`;
 
   let actionsHTML = '';
   if (scope === 'excluded'){
@@ -1109,7 +1116,7 @@ function cardHTML(m, scope){
         <div class="card-body">
           <h3>${m.title} <span class="year">${m.year || ''}</span></h3>
           <div class="chips">
-            <span class="chip rating">⭐ ${m.rating || 'N/A'}</span>
+            <span class="chip rating">⭐ ${displayRating(m)}</span>
             <span class="chip">${m.genre || 'Unknown'}</span>
             <span class="chip">${m.runtime || 'Unknown'}</span>
           </div>
@@ -1234,7 +1241,7 @@ function openMovieDetail(guid) {
   }
 
   title.textContent = m.title;
-  rating.textContent = `⭐ ${m.rating || 'N/A'}`;
+  rating.textContent = `⭐ ${displayRating(m)}`;
   year.textContent = m.year ? `${m.year}` : 'Year: Unknown';
   runtime.textContent = m.runtime || 'Unknown';
   genre.textContent = m.genre || 'Unknown';
@@ -1476,12 +1483,10 @@ async function refetchSingleMovie(guid) {
 
   const meta = await fetchTmdbMetadataClient(movie.title, movie.year);
   if (meta) {
-    if (meta.rating !== "N/A" && (!movie.rating || movie.rating === "N/A")) {
-      movie.rating = meta.rating;
-    }
+    movie.tmdb_rating = meta.rating;
     movie.genre = meta.genre;
     movie.runtime = meta.runtime;
-    movie.imdb_id = meta.imdb_id;
+    if (!ratingVal(movie.imdb_rating)) movie.imdb_id = meta.imdb_id || movie.imdb_id;
     movie.plot = meta.plot;
     if (meta.poster) movie.poster = meta.poster;
     if (meta.backdrop) movie.backdrop = meta.backdrop;
@@ -1493,7 +1498,7 @@ async function refetchSingleMovie(guid) {
     populateGenres();
     render();
     updateUnratedCount();
-    alert(`Updated metadata for "${movie.title}"!\nRating: ${movie.rating}`);
+    alert(`Updated metadata for "${movie.title}"!\nRating: ${displayRating(movie)}`);
   } else {
     if (btn) {
       btn.disabled = false;
@@ -1504,7 +1509,7 @@ async function refetchSingleMovie(guid) {
 }
 
 async function refetchAllUnrated() {
-  const unrated = state.movies.filter(m => (m.rating === "N/A" || !m.rating || !m.imdb_id) && !state.excluded.has(m.guid));
+  const unrated = state.movies.filter(m => ((!ratingVal(m.imdb_rating) && !ratingVal(m.tmdb_rating)) || !m.imdb_id) && !state.excluded.has(m.guid));
   if (!unrated.length) {
     alert("All non-excluded movies currently have ratings and details!");
     return;
@@ -1530,10 +1535,10 @@ async function refetchAllUnrated() {
     if (btn) btn.textContent = `⌛ (${i+1}/${unrated.length}) Refetching...`;
     const meta = await fetchTmdbMetadataClient(m.title, m.year);
     if (meta) {
-      if (meta.rating !== "N/A") m.rating = meta.rating;
+      m.tmdb_rating = meta.rating;
       m.genre = meta.genre;
       m.runtime = meta.runtime;
-      m.imdb_id = meta.imdb_id;
+      if (!ratingVal(m.imdb_rating)) m.imdb_id = meta.imdb_id || m.imdb_id;
       m.plot = meta.plot;
       if (meta.poster) m.poster = meta.poster;
       updatedCount++;
@@ -1588,12 +1593,10 @@ async function refetchCurrentPage() {
     if (btn) btn.textContent = `⌛ (${i+1}/${currentMovies.length}) Refetching...`;
     const meta = await fetchTmdbMetadataClient(m.title, m.year);
     if (meta) {
-      if (meta.rating !== "N/A" && (!m.rating || m.rating === "N/A")) {
-        m.rating = meta.rating;
-      }
+      m.tmdb_rating = meta.rating;
       m.genre = meta.genre;
       m.runtime = meta.runtime;
-      m.imdb_id = meta.imdb_id;
+      if (!ratingVal(m.imdb_rating)) m.imdb_id = meta.imdb_id || m.imdb_id;
       m.plot = meta.plot;
       if (meta.poster) m.poster = meta.poster;
       updatedCount++;
@@ -1614,9 +1617,9 @@ async function refetchCurrentPage() {
 function saveMoviesOverride() {
   const overrides = {};
   state.movies.forEach(m => {
-    if (m.rating !== "N/A" || m.imdb_id || m.trailer_key || m.director || m.backdrop) {
+    if (ratingVal(m.tmdb_rating) || m.imdb_id || m.trailer_key || m.director || m.backdrop) {
       overrides[m.guid] = {
-        rating: m.rating,
+        tmdb_rating: m.tmdb_rating,
         genre: m.genre,
         runtime: m.runtime,
         poster: m.poster,
@@ -1638,8 +1641,8 @@ function applyMoviesOverride() {
     state.movies.forEach(m => {
       if (overrides[m.guid]) {
         const ov = overrides[m.guid];
-        if (ov.rating && ov.rating !== "N/A" && (m.rating === "N/A" || !m.rating)) {
-          m.rating = ov.rating;
+        if (ratingVal(ov.tmdb_rating) && !ratingVal(m.tmdb_rating)) {
+          m.tmdb_rating = ov.tmdb_rating;
         }
         if (ov.genre && ov.genre !== "Unknown" && (m.genre === "Unknown" || !m.genre)) {
           m.genre = ov.genre;
@@ -1668,7 +1671,7 @@ function clearLocalOverrides() {
 function updateUnratedCount() {
   const countEl = document.getElementById('unratedCount');
   if (!countEl) return;
-  const unrated = state.movies.filter(m => (m.rating === "N/A" || !m.rating || !m.imdb_id) && !state.excluded.has(m.guid)).length;
+  const unrated = state.movies.filter(m => ((!ratingVal(m.imdb_rating) && !ratingVal(m.tmdb_rating)) || !m.imdb_id) && !state.excluded.has(m.guid)).length;
   countEl.textContent = unrated;
 }
 
@@ -1704,38 +1707,45 @@ if (searchClearBtn) {
 
 document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; state.page = 1; render(); });
 document.getElementById('genre').addEventListener('change', e => { state.genre = e.target.value; state.page = 1; render(); });
-const minRatingEl = document.getElementById('minRating');
-const maxRatingEl = document.getElementById('maxRating');
-const minRatingValEl = document.getElementById('minRatingVal');
-const maxRatingValEl = document.getElementById('maxRatingVal');
+function setupRatingBound(key, lowerLimit, upperLimit) {
+  const slider = document.getElementById(key);
+  const exact = document.getElementById(key + 'Exact');
 
-if (minRatingEl) {
-  minRatingEl.addEventListener('input', e => {
-    state.minRating = Math.round(parseFloat(e.target.value) * 10) / 10;
-    if (state.minRating > state.maxRating) {
-      state.maxRating = state.minRating;
-      if (maxRatingEl) maxRatingEl.value = state.maxRating;
-      if (maxRatingValEl) maxRatingValEl.textContent = state.maxRating.toFixed(1);
-    }
-    if (minRatingValEl) minRatingValEl.textContent = state.minRating.toFixed(1);
+  function preview(value) {
+    const score = Math.min(upperLimit(), Math.max(lowerLimit(), Math.round(value * 10) / 10));
+    slider.value = score;
+    exact.value = score.toFixed(1);
+    return score;
+  }
+
+  function commit(value) {
+    const score = preview(Number.isFinite(value) ? value : state[key]);
+    if (score === state[key]) return;
+    state[key] = score;
     state.page = 1;
     render();
+  }
+
+  slider.addEventListener('input', () => preview(slider.valueAsNumber));
+  slider.addEventListener('change', () => commit(slider.valueAsNumber));
+  exact.addEventListener('change', () => commit(exact.valueAsNumber));
+  exact.addEventListener('keydown', event => {
+    if (event.key === 'Enter') commit(exact.valueAsNumber);
   });
+  return preview;
 }
 
-if (maxRatingEl) {
-  maxRatingEl.addEventListener('input', e => {
-    state.maxRating = Math.round(parseFloat(e.target.value) * 10) / 10;
-    if (state.maxRating < state.minRating) {
-      state.minRating = state.maxRating;
-      if (minRatingEl) minRatingEl.value = state.minRating;
-      if (minRatingValEl) minRatingValEl.textContent = state.minRating.toFixed(1);
-    }
-    if (maxRatingValEl) maxRatingValEl.textContent = state.maxRating.toFixed(1);
-    state.page = 1;
-    render();
-  });
-}
+const previewMinRating = setupRatingBound('minRating', () => 0, () => state.maxRating);
+const previewMaxRating = setupRatingBound('maxRating', () => state.minRating, () => 10);
+
+document.getElementById('resetRating').addEventListener('click', () => {
+  state.minRating = 0;
+  state.maxRating = 10;
+  previewMinRating(0);
+  previewMaxRating(10);
+  state.page = 1;
+  render();
+});
 
 document.querySelectorAll('.filter-chip').forEach(chip => {
   chip.addEventListener('click', () => {
@@ -1862,16 +1872,23 @@ function getFullReelPayload() {
   };
 }
 
+function replaceReleaseIds(ids) {
+  const replacements = new Map(state.movies
+    .filter(movie => movie.replaces_guid)
+    .map(movie => [movie.replaces_guid, movie.guid]));
+  return new Set([...ids].map(id => replacements.get(id) ?? id));
+}
+
 function applyIncomingReelData(incoming) {
   if (!incoming || typeof incoming !== "object") return;
   let updatedAny = false;
 
   if (Array.isArray(incoming.watchlist)) {
     const currentW = JSON.stringify([...state.watchlist].sort());
-    const incomingW = JSON.stringify([...incoming.watchlist].sort());
+    const migrated = replaceReleaseIds(incoming.watchlist);
+    const incomingW = JSON.stringify([...migrated].sort());
     if (currentW !== incomingW) {
-      state.watchlist.clear();
-      incoming.watchlist.forEach((id) => state.watchlist.add(id));
+      state.watchlist = migrated;
       localStorage.setItem(LS_WATCHLIST, JSON.stringify([...state.watchlist]));
       updatedAny = true;
     }
@@ -1879,10 +1896,10 @@ function applyIncomingReelData(incoming) {
 
   if (Array.isArray(incoming.excluded)) {
     const currentE = JSON.stringify([...state.excluded].sort());
-    const incomingE = JSON.stringify([...incoming.excluded].sort());
+    const migrated = replaceReleaseIds(incoming.excluded);
+    const incomingE = JSON.stringify([...migrated].sort());
     if (currentE !== incomingE) {
-      state.excluded.clear();
-      incoming.excluded.forEach((id) => state.excluded.add(id));
+      state.excluded = migrated;
       localStorage.setItem(LS_EXCLUDED, JSON.stringify([...state.excluded]));
       updatedAny = true;
     }
@@ -2645,6 +2662,8 @@ fetch('data/movies.json?_=' + Date.now())
     if (localE.length === 0 && data.excluded && Array.isArray(data.excluded)) {
       data.excluded.forEach(id => state.excluded.add(id));
     }
+    state.watchlist = replaceReleaseIds(state.watchlist);
+    state.excluded = replaceReleaseIds(state.excluded);
     persist(); // Sync and merge choices back to local browser storage
 
     const luDiv = document.getElementById('lastUpdated');
