@@ -448,7 +448,7 @@ def remove_known_non_english_movies(store):
 
 
 
-def process_feed(payload, store, seen_keys, rescan_targets=None):
+def process_feed(payload, store, seen_keys, rescan_targets=None, previous_releases=()):
     added = 0
     try:
         payload = payload.lstrip(b"\xef\xbb\xbf").lstrip()
@@ -488,9 +488,12 @@ def process_feed(payload, store, seen_keys, rescan_targets=None):
         if key in seen_keys:
             continue
 
-        if rescan_targets is not None:
+        if rescan_targets is not None and key not in rescan_targets:
+            continue
+        is_replacement = rescan_targets is not None or key in previous_releases
+        if is_replacement:
             release_suffix = re.split(rf"\b{year}\b", raw_title, flags=re.IGNORECASE)[-1]
-            if key not in rescan_targets or not re.search(
+            if not re.search(
                 r"\b(?:web[ ._-]*dl|blu[ ._-]*ray|bdrip|brrip)\b", release_suffix, re.IGNORECASE
             ):
                 continue
@@ -500,7 +503,7 @@ def process_feed(payload, store, seen_keys, rescan_targets=None):
         if original_language != ENGLISH_LANGUAGE_CODE:
             language_label = original_language or "unknown"
             log(f"Skipped: {clean_title} ({year}) | original language: {language_label}")
-            if rescan_targets is None:
+            if not is_replacement:
                 seen_keys.add(key)
             continue
 
@@ -753,7 +756,7 @@ def main():
         if not payload:
             continue
         successful_pages += 1
-        total_added += process_feed(payload, store, seen_keys, rescan_targets)
+        total_added += process_feed(payload, store, seen_keys, rescan_targets, previous_releases)
         if rescan_targets is not None and rescan_targets <= seen_keys:
             break
         time.sleep(1)
