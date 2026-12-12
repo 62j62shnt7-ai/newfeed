@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-12T00:04:54.518266+00:00",
+  "last_updated": "2026-12-12T22:52:49.134138+00:00",
   "movies": [
     {
       "guid": "https://www.scnsrc.me/?p=540506",
@@ -2042,7 +2042,7 @@
       "imdb_id": "tt31434090",
       "plot": "An ordinary bloke embarks on a 19-hour drive home, unaware of being pursued by two unhinged criminals. Once he discovers their motive, his journey turns into a brutal fight for survival.",
       "date_added": "2026-07-19T20:29:50.935203+00:00",
-      "imdb_rating": "4.4"
+      "imdb_rating": "4.3"
     },
     {
       "guid": "https://www.scnsrc.me/?p=537670",
@@ -2522,7 +2522,7 @@
       "imdb_id": "tt32277918",
       "plot": "With the region's last source of freshwater buried under a Native American reservation and evil forces angling for control, a convict fighting for her freedom becomes the unlikely protector of a young boy who may have the power to...",
       "date_added": "2026-07-19T20:30:11.422043+00:00",
-      "imdb_rating": "4.0"
+      "imdb_rating": "3.8"
     },
     {
       "guid": "https://www.scnsrc.me/?p=537088",
@@ -2793,7 +2793,7 @@
       "imdb_id": "tt9788706",
       "plot": "Caleb Wingate is given a choice over who lives and dies on his wedding day by an assassin known as The Wolf.",
       "date_added": "2026-07-19T20:30:25.114747+00:00",
-      "imdb_rating": "4.0"
+      "imdb_rating": "3.9"
     },
     {
       "guid": "https://www.scnsrc.me/?p=536427",
@@ -3844,7 +3844,7 @@
       "imdb_id": "tt40815155",
       "plot": "Twenty years after a scandal tears apart a popular 2000s K‑pop trio, the three reunite for a one-off gig — if they can overcome one snag after another.",
       "date_added": "2026-07-31T09:39:18.104888+00:00",
-      "imdb_rating": "6.0"
+      "imdb_rating": "5.9"
     },
     {
       "guid": "https://www.scnsrc.me/?p=541720",
@@ -4441,7 +4441,7 @@
       "imdb_id": "tt31078765",
       "plot": "Pelangi is an Indonesian child born on Mars. Together with her robot friends, she embarks on a great journey that will determine the future of Earth. Can they overcome it?",
       "date_added": "2026-08-14T08:11:00.406115+00:00",
-      "imdb_rating": "4.0"
+      "imdb_rating": "3.9"
     },
     {
       "guid": "https://www.scnsrc.me/?p=542819",
@@ -7211,7 +7211,7 @@
       "imdb_id": "tt46656123",
       "plot": "As a new 10,000-yen banknote featuring the Touto Tower design is issued and the nation is swept up in excitement, Conan and the Junior Detective League, accompanied by Professor Agasa, Ran, and Sonoko, visit the Nagano factory of the Japan Banknote Printing Bureau. Meanwhile, counterfeit money is discovered at the scene of a murder in Tokyo, prompting the Metropolitan Police Department to establish an investigation headquarters. As the unprecedented circulation of counterfeit new banknotes throws the public into confusion, Conan and Heiji head to Osaka, where the counterfeit money is believed to have been printed.",
       "date_added": "2026-10-01T14:07:01.161665+00:00",
-      "imdb_rating": "5.6"
+      "imdb_rating": "5.5"
     },
     {
       "guid": "https://www.scnsrc.me/?p=547147",
@@ -7271,7 +7271,7 @@
       "imdb_id": "tt36412781",
       "plot": "Marcel, a retired hitman, is forced back into action and commits two murders in Montreal. In doing so, he unwittingly sets in motion a chain of unforeseen events that will ultimately endanger the life of his own daughter in Paris.",
       "date_added": "2026-10-01T14:07:01.993127+00:00",
-      "imdb_rating": "6.4"
+      "imdb_rating": "6.5"
     },
     {
       "guid": "https://www.scnsrc.me/?p=547119",
@@ -7535,7 +7535,7 @@
       "plot": "When a group of former childhood friends reconnect, their reunion takes a wild turn as they stumble upon a dangerous international plot—and must save the world.",
       "date_added": "2026-10-09T14:03:49.803764+00:00",
       "original_language": "en",
-      "imdb_rating": "5.6"
+      "imdb_rating": "5.7"
     },
     {
       "guid": "https://www.scnsrc.me/?p=547988",
@@ -8122,7 +8122,7 @@
       "imdb_id": "tt21950128",
       "plot": "A local farmer is desperate and does the unthinkable in his attempt to get his precious livestock back. A blood oath is put in place when the killer pigs make their way back to where their nightmare began. Darkness shrouds the farmhouse and its occupants when the three piggies come home.",
       "date_added": "2026-10-24T11:48:10.084878+00:00",
-      "imdb_rating": "3.2"
+      "imdb_rating": "3.1"
     },
     {
       "guid": "https://www.scnsrc.me/?p=549126",
@@ -8715,7 +8715,7 @@
       "original_language": "en",
       "plot": "Scrappy, defiant, and done being treated like a burden, Judy Heumann turns her outrage into a revolution. In 1977, she and more than 100 disability rights protestors send a very loud message: The system is broken—not us.",
       "date_added": "2026-11-13T15:01:58.198649+00:00",
-      "imdb_rating": "6.8",
+      "imdb_rating": "6.9",
       "tmdb_rating": "6.8"
     },
     {
@@ -9549,7 +9549,8 @@
       "imdb_id": "tt43725078",
       "original_language": "en",
       "plot": "In Wright of Passage, Lee Giat, a determined pilot, faces the aftermath of his dad’s fatal plane crash, embarking on a redemption-filled odyssey. Guided by his father's legacy of using aviation as a means for positive change, Lee pilots the \"Spirit of Science\" aircraft on a solo flight halfway across the planet.  Amidst perilous landings, cultural clashes, and unforeseen emergencies, Lee's mission to inspire and uplift becomes a testament to the unbreakable human spirit. This documentary chronicles his journey to heal old wounds, reshape destinies, and redefine limits, showcasing the power of courage, community, and aviation as a catalyst for change.",
-      "date_added": "2026-12-02T03:51:48.297146+00:00"
+      "date_added": "2026-12-02T03:51:48.297146+00:00",
+      "imdb_rating": "7.2"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553520",
@@ -9655,7 +9656,7 @@
       "plot": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
       "date_added": "2026-12-02T03:51:49.694099+00:00",
       "replaces_guid": "https://www.scnsrc.me/?p=548994",
-      "imdb_rating": "7.4"
+      "imdb_rating": "7.3"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553317",
@@ -9676,7 +9677,7 @@
       "original_language": "en",
       "plot": "Dasher is a 2026 Disney Jr. holiday special that tells the origin story of Santa's reindeer, focusing on a brave little doe named Dasher who escapes a traveling circus, helps Santa's sleigh, and eventually joins his team of reindeer.",
       "date_added": "2026-12-02T03:51:49.967301+00:00",
-      "imdb_rating": "5.9"
+      "imdb_rating": "5.8"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553315",
@@ -9697,7 +9698,7 @@
       "original_language": "en",
       "plot": "Christmas Eve becomes a night of terror when demonic beings invade an apartment building and begin hunting everyone inside. Trapped with her teenage son Curtis, Sadie must battle alongside a group of survivors as their home is transformed into a nightmare. But as the night grows bloodier, they discover these creatures haven’t come by chance. They’re searching for something in particular and they’ll slaughter everyone in the building to find it.",
       "date_added": "2026-12-02T03:51:50.244116+00:00",
-      "imdb_rating": "3.2"
+      "imdb_rating": "3.3"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553310",
@@ -9781,7 +9782,7 @@
       "original_language": "en",
       "plot": "When the small town of Marion, Kansas, is thrust into the international spotlight after a police raid on the Marion County Record and the death of its 98-year-old co-owner, a fierce debate ignites about the abuse of power, journalistic ethics, local journalism, and the United States Constitution.",
       "date_added": "2026-12-03T08:35:11.498163+00:00",
-      "imdb_rating": "7.1"
+      "imdb_rating": "7.2"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553897",
@@ -9802,7 +9803,7 @@
       "original_language": "en",
       "plot": "With the stress of the holidays fast approaching, the Heffley family—to Greg's dismay—makes a last-minute decision to escape to an all-inclusive island resort for some much-needed rest and relaxation. As hilarious hijinks ensue, the Heffleys soon discover that paradise may not be everything it's cracked up to be.",
       "date_added": "2026-12-04T15:36:17.535532+00:00",
-      "imdb_rating": "5.2"
+      "imdb_rating": "5.1"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553895",
@@ -9823,7 +9824,7 @@
       "original_language": "en",
       "plot": "Filming five friends for nearly fifty-years—first as free-spirited guides on the Colorado River—director Robb Moss now finds the group in their seventies grappling with the choices they’ve made as individuals and as a generation. The film interweaves moments from the distant past with those of the recent present, exploring the inexorable flow of aging and the unfinished project of living.",
       "date_added": "2026-12-04T15:36:17.826671+00:00",
-      "imdb_rating": "6.9"
+      "imdb_rating": "6.8"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553891",
@@ -9907,7 +9908,7 @@
       "original_language": "en",
       "plot": "Gerry's need for an identity pushes her to join the massive multi-level marketing company, Kismetta, opening her up to a world of chaos that succumbs her to her own delusional reality.",
       "date_added": "2026-12-04T15:36:19.190083+00:00",
-      "imdb_rating": "4.1"
+      "imdb_rating": "4.0"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553776",
@@ -9992,7 +9993,7 @@
       "original_language": "en",
       "plot": "As a terminally ill Liverpool gangster summons his estranged eldest daughter back to their hometown after a five-year absence, his youngest daughter, determined to inherit everything, plots to eliminate her.",
       "date_added": "2026-12-04T15:36:20.374428+00:00",
-      "imdb_rating": "6.7"
+      "imdb_rating": "4.7"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553941",
@@ -10013,7 +10014,7 @@
       "original_language": "en",
       "plot": "After surviving a catastrophic tsunami, Raven is exiled to a remote prison island inhabited by colossal creatures known as Omegas. But when a new terror emerges, she must stop history from repeating itself - even if it costs her freedom.",
       "date_added": "2026-12-05T16:02:12.902102+00:00",
-      "imdb_rating": "2.7"
+      "imdb_rating": "2.8"
     },
     {
       "guid": "https://www.scnsrc.me/?p=554163",
@@ -10078,7 +10079,7 @@
       "original_language": "en",
       "plot": "A French academic is seduced into a world of untold histories in her scholarly quest to uncover the mystery of a history-capturing camera-like machine created by clandestine Benedictine monks.",
       "date_added": "2026-12-09T21:57:08.290919+00:00",
-      "imdb_rating": "7.1"
+      "imdb_rating": "7.0"
     },
     {
       "guid": "https://www.scnsrc.me/?p=554475",
@@ -10099,7 +10100,7 @@
       "original_language": "en",
       "plot": "Teenage Buster Moon directs a spectacular high school holiday concert, then works tirelessly to take the girl of his dreams and the star of his show to an exclusive dance-off. But an evening he imagined as a perfect first date turns into a painful public humiliation.",
       "date_added": "2026-12-10T23:42:45.337210+00:00",
-      "imdb_rating": "8.7"
+      "imdb_rating": "8.0"
     },
     {
       "guid": "https://www.scnsrc.me/?p=554449",
@@ -10162,6 +10163,27 @@
       "original_language": "en",
       "plot": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
       "date_added": "2026-12-12T00:04:39.158641+00:00"
+    },
+    {
+      "guid": "https://www.scnsrc.me/?p=554783",
+      "source_url": "https://www.scnsrc.me/?p=554783",
+      "raw_title": "The Plague 2025 1080p BluRay H264-RiSEHD",
+      "slug": "theplague",
+      "title": "The Plague",
+      "year": "2025",
+      "tmdb_rating": "6.4",
+      "poster": "https://images.scnsrc.me/images/2026/12/11/08cc1d9e0988e081815f4b75e4ee3933.png",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/kHyN3PejjlYWYz1Eah3jS64oV0g.jpg",
+      "trailer_key": "QGMRkHPAaVU",
+      "director": "Charlie Polinger",
+      "cast": "Everett Blunck, Kayo Martin, Joel Edgerton, Kenny Rasmussen",
+      "genre": "Drama, Thriller, Horror",
+      "runtime": "98 min",
+      "imdb_id": "tt32792934",
+      "original_language": "en",
+      "plot": "A socially awkward tween endures the ruthless hierarchy at a water polo camp, his anxiety spiraling into psychological turmoil over the summer.",
+      "date_added": "2026-12-12T22:52:37.218843+00:00",
+      "imdb_rating": "6.4"
     }
   ],
   "watchlist": [
