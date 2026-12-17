@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16T17:44:36.114283+00:00",
+  "last_updated": "2026-12-17T13:56:44.442946+00:00",
   "movies": [
     {
       "guid": "https://www.scnsrc.me/?p=540506",
@@ -931,7 +931,7 @@
       "imdb_id": "tt32515069",
       "plot": "A group of misfits employed at a rundown motel stumble upon a drug trafficking operation orchestrated by a powerful crime syndicate, thrusting them into a perilous situation.",
       "date_added": "2026-07-19T19:42:19.398076+00:00",
-      "imdb_rating": "4.2"
+      "imdb_rating": "4.3"
     },
     {
       "guid": "https://www.scnsrc.me/?p=539322",
@@ -2793,7 +2793,7 @@
       "imdb_id": "tt9788706",
       "plot": "Caleb Wingate is given a choice over who lives and dies on his wedding day by an assassin known as The Wolf.",
       "date_added": "2026-07-19T20:30:25.114747+00:00",
-      "imdb_rating": "3.8"
+      "imdb_rating": "3.9"
     },
     {
       "guid": "https://www.scnsrc.me/?p=536427",
@@ -3844,7 +3844,7 @@
       "imdb_id": "tt40815155",
       "plot": "Twenty years after a scandal tears apart a popular 2000s K‑pop trio, the three reunite for a one-off gig — if they can overcome one snag after another.",
       "date_added": "2026-07-31T09:39:18.104888+00:00",
-      "imdb_rating": "6.0"
+      "imdb_rating": "5.9"
     },
     {
       "guid": "https://www.scnsrc.me/?p=541720",
@@ -4413,7 +4413,7 @@
       "imdb_id": "tt18316986",
       "plot": "Gary and Ell (a married man with an inferiority complex, and a grieving young widow) meet on a blind date only to wind up stealing a killer's car along with a dead body and $40,000.",
       "date_added": "2026-08-14T08:10:59.638969+00:00",
-      "imdb_rating": "4.9"
+      "imdb_rating": "5.0"
     },
     {
       "guid": "https://www.scnsrc.me/?p=542848",
@@ -6488,7 +6488,7 @@
       "imdb_id": "tt33253206",
       "plot": "Laurel always imagined her first kiss would be a fairy tale. Instead, that fantasy turns frightening when she's cursed with an ability to see the death of anyone she kisses. After a vision reveals her crush is doomed to die in a strange murder spree targeting her closest friends, she races to unmask the killer before the mystery becomes a massacre.",
       "date_added": "2026-09-15T12:24:27.023584+00:00",
-      "imdb_rating": "5.3"
+      "imdb_rating": "5.2"
     },
     {
       "guid": "https://www.scnsrc.me/?p=545604",
@@ -8356,7 +8356,7 @@
       "plot": "Much to his wife’s chagrin, Michael can’t seem to settle on the ending to his latest novel. Even though he has owed the publisher for some time now, he keeps deleting and tweaking the ending to his tale of horror, with each change ultimately affecting the outcome of the group of teens who are being killed one by one by an unknown killer in his story.",
       "date_added": "2026-11-02T16:45:20.520852+00:00",
       "original_language": "en",
-      "imdb_rating": "4.7"
+      "imdb_rating": "4.8"
     },
     {
       "guid": "https://www.scnsrc.me/?p=550028",
@@ -8912,7 +8912,7 @@
       "original_language": "en",
       "plot": "Chronicles the 1980s golden age of Christian broadcasting, detailing how three of America's most prominent televangelists shifted evangelical Christianity into a massive political force.",
       "date_added": "2026-11-21T15:02:12.512650+00:00",
-      "imdb_rating": "6.7",
+      "imdb_rating": "6.8",
       "tmdb_rating": "6.8"
     },
     {
@@ -9845,7 +9845,7 @@
       "original_language": "en",
       "plot": "Spencer takes on the ultimate endurance challenge: seven Ironman-distance triathlons across all seven continents in 21 days. But this isn’t just a test of physical endurance. As his body breaks down, Spencer confronts his past, the loss of his brother, his relationship with alcohol and the persona he has spent years hiding behind. How far will he push himself?",
       "date_added": "2026-12-04T15:36:18.212214+00:00",
-      "imdb_rating": "7.2"
+      "imdb_rating": "7.3"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553888",
@@ -9972,7 +9972,7 @@
       "plot": "After moving to a quiet suburban neighborhood, the Seversons meet the Kringles, a family that celebrates Christmas year-round. When Mark, the father, discovers the Kringles' sinister yuletide intentions, he teams up with a badass Santa in a high-stakes, action-packed fight to save his family.",
       "date_added": "2026-12-04T15:36:20.077718+00:00",
       "replaces_guid": "https://www.scnsrc.me/?p=550525",
-      "imdb_rating": "4.1"
+      "imdb_rating": "4.2"
     },
     {
       "guid": "https://www.scnsrc.me/?p=553709",
@@ -10014,7 +10014,7 @@
       "original_language": "en",
       "plot": "After surviving a catastrophic tsunami, Raven is exiled to a remote prison island inhabited by colossal creatures known as Omegas. But when a new terror emerges, she must stop history from repeating itself - even if it costs her freedom.",
       "date_added": "2026-12-05T16:02:12.902102+00:00",
-      "imdb_rating": "2.9"
+      "imdb_rating": "3.0"
     },
     {
       "guid": "https://www.scnsrc.me/?p=554163",
@@ -10120,7 +10120,8 @@
       "imdb_id": "tt38807532",
       "original_language": "en",
       "plot": "Batman lies broken at the hands of the villainous mastermind Bane. With Bruce Wayne paralyzed from the waist down and unable to continue as Batman, a new successor must be chosen to defend Gotham City. Jean-Paul Valley, the man also known as Azrael, must take up the mantle of the Batman. But will his more violent methods be enough to stop Bane?",
-      "date_added": "2026-12-10T23:42:45.647701+00:00"
+      "date_added": "2026-12-10T23:42:45.647701+00:00",
+      "imdb_rating": "7.4"
     },
     {
       "guid": "https://www.scnsrc.me/?p=554439",
@@ -10214,14 +10215,14 @@
       "slug": "givemesomesugah",
       "title": "Give Me Some Sugah",
       "year": "2026",
-      "tmdb_rating": "N/A",
-      "poster": "https://images.scnsrc.me/images/2026/12/16/73d638ff5823ee346401c85e8e0767d3.jpg",
+      "tmdb_rating": "8.7",
+      "poster": "https://image.tmdb.org/t/p/w500/vMKcxhnR9ZLpJZLADFsFA7D6TP8.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/5XVXXqwh4hTQuumWzALn3R3Yf89.jpg",
       "trailer_key": "tLdpJLVaVRQ",
       "director": "Tasha Smith",
       "cast": "Taraji P. Henson, Joey Bada$$, Aunjanue Ellis-Taylor, Russell Hornsby",
       "genre": "Drama",
-      "runtime": "Unknown",
+      "runtime": "99 min",
       "imdb_id": "tt38884617",
       "original_language": "en",
       "plot": "A Chicago bakery owner is stunned by a miraculous discovery that challenges her to reclaim lost time, heal old wounds, and find purpose in the unexpected.",
@@ -10234,8 +10235,8 @@
       "slug": "anotherdisasterholiday",
       "title": "Another Disaster Holiday",
       "year": "2026",
-      "tmdb_rating": "N/A",
-      "poster": "https://images.scnsrc.me/images/2026/12/16/b4b1a160f428c6bcbc45155f52882a9e.jpg",
+      "tmdb_rating": "7.0",
+      "poster": "https://image.tmdb.org/t/p/w500/bEXZjPJn5jhxBbAAqkmm12gVVhj.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/z5zZDTUQxcB1f0aJDlfFbLPTiFI.jpg",
       "trailer_key": "sKQzj82nrRA",
       "director": "Rethabile Ramaphakela",
@@ -10254,17 +10255,17 @@
       "slug": "adeadlyaffairthepamelasmartstory",
       "title": "A Deadly Affair The Pamela Smart Story",
       "year": "2026",
-      "tmdb_rating": "N/A",
-      "poster": "https://images.scnsrc.me/images/2026/12/16/ce4545519ef1400d5d6b6b0b592d37f1.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/jGXQRHzR5HXL6zcmjTV5S8Y63iI.jpg",
+      "tmdb_rating": "6.0",
+      "poster": "https://image.tmdb.org/t/p/w500/4m2ZAKU3FBRHVjsjnDhZPF9FSZv.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/b8m1SMVRT6GgKwXfmPQ8i2Cm9xN.jpg",
       "trailer_key": "fdrO-2S84KI",
       "director": "Lyttanya Shannon",
-      "cast": "Pamela Smart, Gregg Smart, William \"Billy\" Flynn",
-      "genre": "Documentary, Crime",
+      "cast": "Pamela Smart, Gregg Smart, William \"Billy\" Flynn, Dan Pelletier",
+      "genre": "Documentary",
       "runtime": "Unknown",
       "imdb_id": "tt51547873",
       "original_language": "en",
-      "plot": "In 1991, Gregg Smart was shot dead in the New Hampshire home he shared with his wife, Pamela. Within months, Pamela and her teenage lover, Billy Flynn, stood accused of his murder. Dubbed the most hated woman in America, Pamela became the face of a trial that held the country transfixed.",
+      "plot": "When Pamela Smart's husband is murdered, her relationship with a teenage student becomes central to a case that grips the nation.",
       "date_added": "2026-12-16T17:44:21.880201+00:00"
     },
     {
@@ -10286,7 +10287,7 @@
       "original_language": "en",
       "plot": "Based on the life of Milton Hershey, founder of the iconic Hershey chocolate company. Milton's grit and determination to conquer the world of candy-making propel him from bankruptcy to monumental success, and the love of his life, Kitty, helps him build a legacy sweeter than any candy bar. But when Kitty falls ill, Milton’s wild optimism teeters on the edge of destruction, and she sparks an even bolder dream: to leave their fortune in the hands of America’s children in need.",
       "date_added": "2026-12-16T17:44:22.159943+00:00",
-      "imdb_rating": "6.9"
+      "imdb_rating": "6.8"
     },
     {
       "guid": "https://www.scnsrc.me/?p=555194",
@@ -10308,7 +10309,7 @@
       "plot": "When eccentric young governess Winifred Notty arrives at a remote Gothic manor, a string of unsettling events leads the household to suspect she isn't who she claims to be—but the truth may be far more dangerous than they imagine.",
       "date_added": "2026-12-16T17:44:22.522421+00:00",
       "replaces_guid": "https://www.scnsrc.me/?p=551892",
-      "imdb_rating": "6.3"
+      "imdb_rating": "6.2"
     },
     {
       "guid": "https://www.scnsrc.me/?p=555169",
@@ -10317,8 +10318,8 @@
       "slug": "mannyhalleystruetothegamequadirsredemption",
       "title": "Manny Halleys True To The Game Quadirs Redemption",
       "year": "2026",
-      "tmdb_rating": "N/A",
-      "poster": "https://images.scnsrc.me/images/2026/12/15/5dc5bf99ef347e9b63b63dfb89aee762.jpg",
+      "tmdb_rating": "8.0",
+      "poster": "https://image.tmdb.org/t/p/w500/fKJcYjSWRZUgPhkgO5Tx5qwKJr2.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/b0HcSDZk8c5spezk1Y515Rqr5m7.jpg",
       "trailer_key": null,
       "director": "Salvatore Sclafani",
@@ -10328,7 +10329,8 @@
       "imdb_id": "tt50289081",
       "original_language": "en",
       "plot": "Gena and Quadir continue to establish their life together amid Quadir's complicated ties to the drug world. Questions surrounding Gena's baby threaten to permanently change their relationship.",
-      "date_added": "2026-12-16T17:44:22.792446+00:00"
+      "date_added": "2026-12-16T17:44:22.792446+00:00",
+      "imdb_rating": "4.8"
     },
     {
       "guid": "https://www.scnsrc.me/?p=555164",
@@ -10372,7 +10374,7 @@
       "plot": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
       "date_added": "2026-12-16T17:44:23.418702+00:00",
       "replaces_guid": "https://www.scnsrc.me/?p=549269",
-      "imdb_rating": "7.3"
+      "imdb_rating": "7.2"
     },
     {
       "guid": "https://www.scnsrc.me/?p=555099",
@@ -10395,6 +10397,69 @@
       "date_added": "2026-12-16T17:44:23.697743+00:00",
       "replaces_guid": "https://www.scnsrc.me/?p=551873",
       "imdb_rating": "7.0"
+    },
+    {
+      "guid": "https://www.scnsrc.me/?p=555416",
+      "source_url": "https://www.scnsrc.me/?p=555416",
+      "raw_title": "November 1963 2026 WEB R5 x264-MUSiCANA",
+      "slug": "november1963",
+      "title": "November 1963",
+      "year": "2026",
+      "tmdb_rating": "6.5",
+      "poster": "https://images.scnsrc.me/images/2026/12/17/dd15ece7ea2cbc8512e8407bbb6ddf4f.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mFg8dG2mDA4MIHJ0Leu2FZvMCGJ.jpg",
+      "trailer_key": "WCAR-SGbR24",
+      "director": "Roland Joffé",
+      "cast": "John Travolta, Dermot Mulroney, Mandy Patinkin, Jefferson White",
+      "genre": "Crime, Thriller, Drama",
+      "runtime": "107 min",
+      "imdb_id": "tt9219630",
+      "original_language": "en",
+      "plot": "Through the eyes of mob boss Sam Giancana's brother, Pepe, an alleged conspiracy unfolds linking the Kennedy family's ties to organized crime with the assassination of President John F. Kennedy.",
+      "date_added": "2026-12-17T13:56:26.931197+00:00",
+      "imdb_rating": "6.1"
+    },
+    {
+      "guid": "https://www.scnsrc.me/?p=555345",
+      "source_url": "https://www.scnsrc.me/?p=555345",
+      "raw_title": "Detroit Rock City 1999 2160p UHD BluRay H265-MALUS",
+      "slug": "detroitrockcity",
+      "title": "Detroit Rock City",
+      "year": "1999",
+      "tmdb_rating": "6.8",
+      "poster": "https://images.scnsrc.me/images/2026/12/16/af9552fff833183919d6521100a41192.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/uucplwYtpAOeeT6RW1Wzzt5GS3r.jpg",
+      "trailer_key": "RT391AQQHA4",
+      "director": "Adam Rifkin",
+      "cast": "Giuseppe Andrews, James DeBello, Edward Furlong, Sam Huntington",
+      "genre": "Comedy, Music, Adventure",
+      "runtime": "95 min",
+      "imdb_id": "tt0165710",
+      "original_language": "en",
+      "plot": "In 1978, a Kiss concert was an epoch-making event. For the four teen fans in Detroit Rock City getting tickets to the sold-out show becomes the focal point of their existence. They'll do anything for tickets -- compete in a strip club's amateur-night contest, take on religious protesters, even rob a convenience store!",
+      "date_added": "2026-12-17T13:56:28.436538+00:00",
+      "imdb_rating": "6.8"
+    },
+    {
+      "guid": "https://www.scnsrc.me/?p=555339",
+      "source_url": "https://www.scnsrc.me/?p=555339",
+      "raw_title": "28 Days Later 2002 READ NFO 2160P UHD BLURAY X265-WATCHABLE",
+      "slug": "28dayslater",
+      "title": "28 Days Later",
+      "year": "2002",
+      "tmdb_rating": "7.2",
+      "poster": "https://images.scnsrc.me/images/2026/12/16/e287d20e21e682b286b7181ad758fcd2.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/aJFwk1clMal1prxAvKAgHxKPAf.jpg",
+      "trailer_key": "mWEhfF27O0c",
+      "director": "Danny Boyle",
+      "cast": "Cillian Murphy, Naomie Harris, Brendan Gleeson, Megan Burns",
+      "genre": "Horror, Thriller, Science Fiction",
+      "runtime": "113 min",
+      "imdb_id": "tt0289043",
+      "original_language": "en",
+      "plot": "Twenty-eight days after a killer virus was accidentally unleashed from a British research facility, a small group of London survivors are caught in a desperate struggle to protect themselves from the infected. Carried by animals and humans, the virus turns those it infects into homicidal maniacs -- and it's absolutely impossible to contain.",
+      "date_added": "2026-12-17T13:56:28.846532+00:00",
+      "imdb_rating": "7.5"
     }
   ],
   "watchlist": [
