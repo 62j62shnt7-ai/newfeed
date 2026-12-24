@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-23T14:35:28.185224+00:00",
+  "last_updated": "2026-12-24T14:35:35.385588+00:00",
   "movies": [
     {
       "guid": "https://www.scnsrc.me/?p=540506",
@@ -326,7 +326,7 @@
       "imdb_id": "tt38128726",
       "plot": "Best friends and train stewardesses Tess and DeeDee trade their dreary shifts on the Stank Rail for the glitzy Glamazonian Express. However, when a catastrophic Stormaganza threatens to crash the high-speed train into Celebration, Florida, the duo in coach must join forces with the snobby first-class attendants, a hot but dimwitted co-conductor, and fabulous US President Judy Gagwell to save the day.",
       "date_added": "2026-07-19T19:41:53.858591+00:00",
-      "imdb_rating": "5.8"
+      "imdb_rating": "5.7"
     },
     {
       "guid": "https://www.scnsrc.me/?p=540134",
@@ -4845,7 +4845,7 @@
       "imdb_id": "tt41142128",
       "plot": "Five haunting visions of the future collide in this gripping sci-fi anthology where technology spirals out of control, society begins to collapse, and humanity is pushed to its limits.",
       "date_added": "2026-08-20T07:36:07.752594+00:00",
-      "imdb_rating": "3.4"
+      "imdb_rating": "3.5"
     },
     {
       "guid": "https://www.scnsrc.me/?p=543287",
@@ -6991,7 +6991,7 @@
       "plot": "A look at the controversial 2004 reality series The Swan, which took self-proclaimed 'ugly ducklings' and set out to make them... not that.",
       "date_added": "2026-09-29T13:40:12.387808+00:00",
       "original_language": "en",
-      "imdb_rating": "6.2",
+      "imdb_rating": "6.3",
       "tmdb_rating": "7.2"
     },
     {
@@ -7717,7 +7717,7 @@
       "imdb_id": "tt37818327",
       "plot": "While on an unexpected break from her older, divorced boyfriend, a woman runs into her ex-partner, plunging her into a volatile love triangle that threatens to undo her life.",
       "date_added": "2026-10-13T14:44:39.569359+00:00",
-      "imdb_rating": "5.8"
+      "imdb_rating": "5.9"
     },
     {
       "guid": "https://www.scnsrc.me/?p=548277",
@@ -10589,7 +10589,7 @@
       "original_language": "en",
       "plot": "In rainy, nocturnal London, photographer Miles obsessively captures unforgiving, morbid portraits of oblivious strangers. When not selling them, he shares them online as 'Rain Catcher'. But soon he notices something unsettling: a mysterious woman watching him and photographing him—turning the lens back on Miles. As her gaze closes in, his world fractures—his work is sabotaged, his name defamed, his loved ones endangered. Consumed by paranoia, he spirals into a dark, delirious obsession to uncover the truth behind her motives. Based on the 2018 short film of the same name.",
       "date_added": "2026-12-21T16:30:49.574052+00:00",
-      "imdb_rating": "5.0"
+      "imdb_rating": "5.1"
     },
     {
       "guid": "https://www.scnsrc.me/?p=555891",
@@ -10610,7 +10610,7 @@
       "original_language": "en",
       "plot": "Harold Milton, a fiercely independent rancher, is enraged when expanding AI data centers contaminate his land and water, killing his livestock and threatening his family’s livelihood. After confronting the development company CEO, Arthur Irwin, and discovering that they intend to proceed despite the harm, Harold finds himself increasingly isolated as neighboring ranchers accept lucrative buyouts. When Arthur and his security team are involved in a violent confrontation with Harold’s ranch hand, Harold decides that peaceful resistance is no longer enough. Armed with explosives and firearms, Harold is forced to take a stand before they take everything.",
       "date_added": "2026-12-21T16:30:50.386501+00:00",
-      "imdb_rating": "5.3"
+      "imdb_rating": "5.5"
     },
     {
       "guid": "https://www.scnsrc.me/?p=555875",
@@ -10653,7 +10653,7 @@
       "original_language": "en",
       "plot": "The story of the greatest upset in Super Bowl history as the New York Giants defeated the undefeated New England Patriots in Super Bowl XLII.",
       "date_added": "2026-12-21T16:30:51.427877+00:00",
-      "imdb_rating": "7.4"
+      "imdb_rating": "7.5"
     },
     {
       "guid": "https://www.scnsrc.me/?p=555815",
@@ -10737,7 +10737,7 @@
       "original_language": "en",
       "plot": "A look into the life of American actor James Stewart, whose inspiring tale of valor, purpose and faith will win over everyone.",
       "date_added": "2026-12-22T14:45:47.048774+00:00",
-      "imdb_rating": "7.6"
+      "imdb_rating": "7.5"
     },
     {
       "guid": "https://www.scnsrc.me/?p=555965",
@@ -10822,6 +10822,27 @@
       "plot": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
       "date_added": "2026-12-23T14:35:15.156109+00:00",
       "imdb_rating": "7.7"
+    },
+    {
+      "guid": "https://www.scnsrc.me/?p=556195",
+      "source_url": "https://www.scnsrc.me/?p=556195",
+      "raw_title": "Focker In-Law 2026 HC WEB x264-MUSiCANA",
+      "slug": "fockerinlaw",
+      "title": "Focker In Law",
+      "year": "2026",
+      "tmdb_rating": "7.0",
+      "poster": "https://images.scnsrc.me/images/2026/12/23/4e51a3e7daa702b694502f62f7a7f00c.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6IfsmHoVWwgJwzxA9DLim2XZbSn.jpg",
+      "trailer_key": "9CKu3WoMYCg",
+      "director": "John Hamburg",
+      "cast": "Ben Stiller, Ariana Grande, Robert De Niro, Skyler Gisondo",
+      "genre": "Comedy, Romance",
+      "runtime": "105 min",
+      "imdb_id": "tt34966140",
+      "original_language": "en",
+      "plot": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
+      "date_added": "2026-12-24T14:35:18.280485+00:00",
+      "imdb_rating": "6.3"
     }
   ],
   "watchlist": [
